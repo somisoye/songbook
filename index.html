@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#FFF9F1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="소미 노래책 v5 — 슈퍼심플송 36곡 · 블루이 20권 · 피존 10권 · 넘버블록스 31편 · 알파블록스 26편 · 티시태시 61편 · 미스레이첼 40편. 아이는 귀로 듣고, 엄마는 가사를 봅니다. 부모 설정에서 아이 이름을 넣고, 잠금은 어른 확인 문제로 풀어요.">
-<title>우리 아이 노래책 v5 · 슈퍼심플송 + 블루이 + 피존 + 넘버블록스 + 알파블록스 + 티시태시 + 미스레이첼</title>
+<meta name="description" content="소미 노래책 v6 — 슈퍼심플송 36곡 · 블루이 20권 · 피존 10권 · 앨리펀트앤피기 30권 · 넘버블록스 31편 · 알파블록스 26편 · 티시태시 61편 · 미스레이첼 40편. 아이는 귀로 듣고, 엄마는 가사를 봅니다. 부모 설정에서 아이 이름과 탭 순서를 정하고, 잠금은 어른 확인 문제로 풀어요.">
+<title>우리 아이 노래책 v6 · 슈퍼심플송 + 블루이 + 피존 + 앨리펀트앤피기 + 넘버블록스 + 알파블록스 + 티시태시 + 미스레이첼</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFEFD9'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23E9825B'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -719,13 +719,131 @@
   }
 
 </style>
+<style>
+/* =====================================================================
+   v6 덧붙임 CSS
+   ① 부모 설정 안의 「탭 순서 정하기」 목록 (아이폰에서 ▲▼ 44px 터치 영역)
+   ② 영상 화면의 「⛶ 전체화면」 버튼과 전체화면 배치
+   ===================================================================== */
+
+/* ---------- ① 탭 순서 정하기 ---------- */
+.taborder-box{border-bottom:1px solid #F4EADC;}
+.to-head{display:flex;align-items:center;gap:13px;}
+.to-head .r-txt{flex:1;min-width:0;}
+.to-head .r-txt b{display:block;font-size:13.5px;font-weight:750;}
+.to-head .r-txt span{display:block;font-size:11px;color:var(--soft);margin-top:2px;line-height:1.45;}
+.taborder{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px;}
+.to-item{
+  display:flex;align-items:center;gap:9px;
+  background:#fff;border:1px solid var(--line-2);border-radius:14px;
+  padding:6px 8px 6px 12px;
+}
+.to-no{flex:0 0 auto;width:16px;text-align:center;font-size:11px;font-weight:800;color:#C0AC95;}
+.to-emoji{flex:0 0 auto;font-size:16px;line-height:1;}
+.to-name{
+  flex:1;min-width:0;font-size:13px;font-weight:800;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px;
+}
+.to-ctrl{display:flex;gap:6px;flex:0 0 auto;}
+.to-btn{
+  width:44px;height:44px;border-radius:12px;border:1px solid #F0DFC8;
+  background:#FAF1E4;color:#8A4A2A;font-size:12px;font-weight:900;line-height:1;
+  display:grid;place-items:center;touch-action:manipulation;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.to-btn:active{transform:scale(.94);}
+.to-btn.off{opacity:.32;}
+.to-btn[disabled]{pointer-events:none;}
+.to-hint{margin:9px 0 0;font-size:10.5px;color:#B6A18A;line-height:1.5;}
+.to-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px;}
+.to-btns button{
+  padding:14px 6px;border-radius:13px;font-size:12.5px;font-weight:850;
+  border:1px solid var(--line-2);background:#fff;color:#7E6A57;cursor:pointer;
+}
+.to-btns button:active{transform:scale(.97);}
+.to-save{background:#FFEDD9;border-color:#F6CFA8;color:#B85C33;}
+.to-reset:active{background:#FAF1E4;}
+
+/* ---------- ② 영상 화면 버튼 줄 ---------- */
+#peekBar{
+  position:fixed;z-index:130;display:none;
+  left:50%;transform:translateX(-50%);
+  bottom:max(22px,calc(env(safe-area-inset-bottom) + 18px));
+  width:min(96vw,460px);
+  gap:8px;align-items:center;justify-content:center;
+  flex-wrap:wrap;pointer-events:none;
+}
+body.peeking #peekBar{display:flex;}
+#peekBar button{
+  flex:0 0 auto;pointer-events:auto;
+  position:static;left:auto;right:auto;top:auto;bottom:auto;transform:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:0;white-space:nowrap;cursor:pointer;
+  padding:13px 17px;border-radius:999px;
+  background:#fff;color:#8A4A2A;font-size:13px;font-weight:800;letter-spacing:-.2px;
+  box-shadow:0 18px 30px -16px rgba(0,0,0,.7);
+  -webkit-tap-highlight-color:transparent;
+}
+/* v5의 #peekClose 는 화면 아래 고정 버튼이었어요 → 이제는 #peekBar 안에 나란히 */
+body.peeking #peekBar #peekClose{display:inline-flex;}
+#peekBar button:active{transform:scale(.96);}
+#peekBar #btnFull{background:rgba(255,255,255,.95);}
+#peekBar #btnFull.on{background:#FFEDD9;color:#B85C33;}
+
+/* ---------- ② 전체화면 ---------- */
+/* documentElement 를 requestFullscreen 하면 이 클래스가 붙어 플레이어를 화면 꽉 채웁니다.
+   아이폰 사파리처럼 Fullscreen API 가 없는 경우에도 같은 모양으로 띄웁니다. */
+body.fs-on{background:#000;overflow:hidden;}
+body.fs-on #peekBackdrop{
+  background:#000;display:block;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+body.fs-on #ytSlot.peek{
+  position:fixed;left:0;top:0;right:0;bottom:0;
+  width:100vw;width:100dvw;
+  height:100vh;height:100dvh;
+  max-width:none;max-height:none;
+  aspect-ratio:auto;transform:none;
+  border-radius:0;box-shadow:none;
+  background:#000;
+  display:flex;align-items:center;justify-content:center;
+}
+body.fs-on #ytSlot.peek iframe{width:100%;height:100%;}
+body.fs-on #peekBar{
+  bottom:auto;
+  top:max(12px,calc(env(safe-area-inset-top) + 10px));
+  z-index:140;
+}
+/* 전체화면에서는 알림이 위쪽 버튼을 가리지 않도록 아래로 */
+body.fs-on #toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 84px);}
+#toast{pointer-events:none;}
+body.fs-on #peekBar button{
+  background:rgba(255,255,255,.92);color:#3E2A1C;
+  box-shadow:0 10px 22px -14px rgba(0,0,0,.9);
+}
+body.fs-on #peekBar #btnFull.on{background:rgba(255,237,217,.96);color:#B85C33;}
+
+/* 유튜브 플레이어가 직접 전체화면이 되는 경우(임베드 안의 전체화면 버튼)에도 꽉 차게 */
+#ytSlot:fullscreen,
+#ytSlot:-webkit-full-screen{
+  position:fixed;left:0;top:0;
+  width:100vw;height:100vh;background:#000;
+  border-radius:0;transform:none;opacity:1;
+}
+#ytSlot:fullscreen iframe,
+#ytSlot:-webkit-full-screen iframe{width:100%;height:100%;}
+
+</style>
 </head>
 <body>
 
 <!-- 영상 잠깐 보기 : 유튜브 플레이어는 항상 이 자리에 살아 있고, CSS로만 숨기거나 띄웁니다 -->
 <div id="peekBackdrop"></div>
 <div id="ytSlot" aria-hidden="true"><div id="ytFrame"></div></div>
-<button id="peekClose">✕ 영상 끄기 · 다시 오디오로</button>
+<div id="peekBar">
+  <button id="btnFull" aria-pressed="false">⛶ 전체화면</button>
+  <button id="peekClose">✕ 영상 끄기 · 다시 오디오로</button>
+</div>
 
 <!-- ===================== LIBRARY ===================== -->
 <section id="library" class="screen">
@@ -733,8 +851,8 @@
     <header class="brandline">
       <span class="logo">♪</span>
       <div class="brand-txt">
-        <h1 id="bookH1"><span id="bookName">우리 아이 노래책</span><span class="ver">v5</span></h1>
-        <p id="brandSub">슈퍼심플송·블루이·피존·넘버블록스·알파블록스·티시태시·미스레이첼</p>
+        <h1 id="bookH1"><span id="bookName">우리 아이 노래책</span><span class="ver">v6</span></h1>
+        <p id="brandSub">슈퍼심플송·블루이·피존·앨리펀트앤피기·넘버블록스·알파블록스·티시태시·미스레이첼</p>
       </div>
       <button class="icon-btn" id="btnSettingsLib" aria-label="부모 설정">⚙️</button>
     </header>
@@ -891,6 +1009,19 @@
     <p class="name-hint">비워 두면 「우리 아이 노래책」으로 보여요. 친구에게 이 파일을 보내면, 친구는 여기서 자기 아이 이름만 넣어 쓰면 돼요.</p>
   </div>
 
+  <div class="row taborder-box" style="display:block">
+    <div class="to-head">
+      <div class="r-ico">↕️</div>
+      <div class="r-txt"><b>탭 순서 정하기</b><span>▲▼ 로 순서를 바꾸고 「저장」을 누르면 위쪽 탭이 그 순서대로 바로 바뀌어요.</span></div>
+    </div>
+    <ul class="taborder" id="tabOrderList"></ul>
+    <p class="to-hint" id="tabOrderHint">지금은 기본 순서예요.</p>
+    <div class="to-btns">
+      <button class="to-reset" id="tabOrderReset">초기화</button>
+      <button class="to-save" id="tabOrderSave">저장</button>
+    </div>
+  </div>
+
   <div class="row">
     <div class="r-ico">📺</div>
     <div class="r-txt"><b>그림·영상 잠깐 보기</b><span>처음 보는 영상만 1~2번 크게 보여 주고 다시 오디오로 돌아가요.</span></div>
@@ -930,8 +1061,8 @@
   </div>
 
   <p class="sheet-foot">
-    일곱 시리즈 모두 각 공식 유튜브 채널의 영상이고, 카드 그림은 그 영상의 원본 썸네일이에요.<br>
-    슈퍼심플송은 supersimple.com 가사를 따랐고, 블루이·피존은 그림책 QR코드를 읽어 만든 리딩 영상, 넘버블록스·알파블록스·티시태시·미스레이첼은 각 채널의 재생목록 순서를 그대로 담았어요.<br>
+    여덟 시리즈 모두 각 공식 유튜브 채널의 영상이고, 카드 그림은 그 영상의 원본 썸네일이에요.<br>
+    슈퍼심플송은 supersimple.com 가사를 따랐고, 블루이·피존 그림책 QR코드를 읽어 만든 리딩 영상, 앨리펀트앤피기는 예진 님이 보내주신 Storytime Read Alouds 재생목록 30편, 넘버블록스·알파블록스·티시태시·미스레이첼은 각 채널의 재생목록 순서를 그대로 담았어요.<br>
     소리는 아이폰 옆면 볼륨 버튼으로 조절해 주세요.
   </p>
 </div>
@@ -2566,11 +2697,57 @@ const MSRACHEL = [
 ];
 </script>
 <script>
+/* =====================================================================
+   v6 : 🐘 앨리펀트앤피기 (Mo Willems · Elephant & Piggie) 30편
+   예진 님이 보내주신 재생목록 「Elephant & Piggie」
+   (Storytime Read Alouds · https://youtube.com/playlist?list=PL6-9QwvHr2kQyQxGBIkWT8bebo_jeKPFU)
+   의 순서를 그대로 옮겼습니다. 30편 모두 youtube.com/oembed HTTP 200 OK 로
+   존재 + 임베드 허용 + 실제 영어 제목을 확인했고, 썸네일 maxresdefault 도 30/30 정상입니다.
+   ===================================================================== */
+const ELEPHANT = [
+{ id:'biguy',     t:'A Big Guy Took My Ball!',        ko:'큰 형이 내 공을 가져갔어!',      yt:'tkbLJg8oi_A' },
+{ id:'party',     t:'I Am Invited to a Party!',       ko:'나 파티에 초대받았어!',          yt:'zGtXn7C7DV0' },
+{ id:'bird',      t:'There Is a Bird on Your Head!',  ko:'네 머리에 새가 있어!',           yt:'-_XayCI8Xf0' },
+{ id:'nap',       t:'I Will Take a Nap!',             ko:'나 낮잠 잘래!',                  yt:'e5DgTQea0bM' },
+{ id:'waiting',   t:'Waiting is Not Easy!',           ko:'기다리는 건 쉽지 않아!',         yt:'hGGsB-jBTlo' },
+{ id:'worms',     t:'What About Worms!',              ko:'벌레는 어때!',                   yt:'sWIWtWfjeL0',
+  note:'Mo Willems가 쓴 책은 아니고, 그가 기획한 「Elephant & Piggie Like Reading!」 시리즈의 Ryan T. Higgins 책이에요. 같은 채널에서 읽어 줍니다.' },
+{ id:'canplay',   t:'Can I Play Too?',                ko:'나도 같이 놀아도 돼?',           yt:'8vbr81Vf9Hc' },
+{ id:'sneeze',    t:'Pigs Make Me Sneeze!',           ko:'돼지 보면 재채기가 나!',         yt:'h_dqEu3Nk3w' },
+{ id:'drive',     t:'Let\'s Go for a Drive!',         ko:'드라이브 가자!',                 yt:'yRAN59nVGU0' },
+{ id:'throw',     t:'Watch Me Throw the Ball!',       ko:'내가 공 던지는 거 봐!',          yt:'0o1Bm5H6oOE' },
+{ id:'outside',   t:'Are You Ready to Play Outside?', ko:'밖에서 놀 준비 됐어?',           yt:'jJTRg3wjPDg' },
+{ id:'happypig',  t:'Happy Pig Day!',                 ko:'행복한 돼지의 날!',              yt:'D1zLOMKyUVQ' },
+{ id:'trunk',     t:'I Broke My Trunk!',              ko:'내 코가 부러졌어!',              yt:'QzYcMPaGCH4' },
+{ id:'sad',       t:'My Friend Is Sad',               ko:'내 친구가 슬퍼',                 yt:'Wa8UfHduvPo' },
+{ id:'slop',      t:'I Really Like Slop!',            ko:'나는 슬롭이 정말 좋아!',         yt:'JKOmIw8PTQA' },
+{ id:'icecream',  t:'Should I Share My Ice Cream?',   ko:'아이스크림 나눠 먹을까?',        yt:'CSr8JkStlIM' },
+{ id:'book2',     t:'We Are In a Book!',              ko:'우리 책 속에 있어!',             yt:'ZJyB4w-nrDs' },
+{ id:'dance',     t:'Elephants Cannot Dance!',        ko:'코끼리는 춤을 못 춰!',           yt:'Nd2T8HnovoU' },
+{ id:'frog',      t:'I\'m a Frog!',                   ko:'나 개구리야!',                   yt:'NJUWjxw1sIY' },
+{ id:'surprise',  t:'I Will Surprise My Friend!',     ko:'친구를 깜짝 놀라게 할 거야!',    yt:'epjNKMDqRyY' },
+{ id:'today',     t:'Today I Will Fly!',              ko:'오늘 나는 날 거야!',             yt:'u9_cKHlbWtU' },
+{ id:'newfriend', t:'My New Friend Is So Fun!',       ko:'내 새 친구는 정말 재밌어!',      yt:'-LLsAsXHYZw' },
+{ id:'going',     t:'I Am Going!',                    ko:'나 갈 거야!',                    yt:'NQ8jroQUs_o' },
+{ id:'toy',       t:'I Love My New Toy!',             ko:'내 새 장난감이 좋아!',           yt:'at7qLV8wANo' },
+{ id:'trumpet',   t:'Listen to My Trumpet!',          ko:'내 트럼펫 들어 봐!',             yt:'j3wYCF4JQmo' },
+{ id:'thankyou',  t:'The Thank You Book',             ko:'고맙다고 말하는 책',             yt:'MlAqCqYrDLU' },
+{ id:'bird2',     t:'There Is a Bird on Your Head! · 업데이트판', ko:'(새 화질판) 네 머리에 새가 있어!', yt:'YDAhOlN6RFw',
+  note:'3번과 같은 책의 업데이트판(다시 올린 영상)이에요. 그림이 더 선명해요.' },
+{ id:'party2',    t:'I Am Invited to a Party! · 업데이트판',     ko:'(새 화질판) 나 파티에 초대받았어!', yt:'l-7xE4WNMGk',
+  note:'2번과 같은 책의 업데이트판(다시 올린 영상)이에요. 그림이 더 선명해요.' },
+{ id:'big1',      t:'BIG Read Aloud #1 · 5권 모음',    ko:'다섯 권 한 번에 듣기 ①',        yt:'ixMAspTq3HA',
+  total:true, note:'한 편에 그림책 5권이 들어 있는 모아듣기 영상이에요(20분 안팎).' },
+{ id:'big2',      t:'BIG BIG Read Aloud #2 · 5권 모음', ko:'다섯 권 한 번에 듣기 ②',       yt:'1FaqB47WzOM',
+  total:true, note:'한 편에 그림책 5권이 들어 있는 모아듣기 영상이에요(20분 안팎).' }
+];
+</script>
+<script>
 (function () {
   'use strict';
 
-  var LS = 'sss.songbook.v5';
-  var LS_PREV = ['sss.songbook.v4', 'sss.songbook.v3'];
+  var LS = 'sss.songbook.v6';
+  var LS_PREV = ['sss.songbook.v5', 'sss.songbook.v4', 'sss.songbook.v3'];
   function $(s) { return document.querySelector(s); }
   function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
 
@@ -2579,6 +2756,7 @@ const MSRACHEL = [
     { k: 'sss',     emoji: '🎵', label: '슈퍼심플송' },
     { k: 'bluey',   emoji: '🐶', label: '블루이' },
     { k: 'pigeon',  emoji: '🐦', label: '피존' },
+    { k: 'elephant',emoji: '🐘', label: '앨리펀트앤피기' },
     { k: 'number',  emoji: '🔢', label: '넘버블록스' },
     { k: 'alpha',   emoji: '🔤', label: '알파블록스' },
     { k: 'tish',    emoji: '🧸', label: '티시태시' },
@@ -2586,7 +2764,7 @@ const MSRACHEL = [
   ];
 
   /* ============================ 데이터 ============================ */
-  var ITEMS = { sss: [], bluey: [], pigeon: [], number: [], alpha: [], tish: [], rachel: [] };
+  var ITEMS = { sss: [], bluey: [], pigeon: [], elephant: [], number: [], alpha: [], tish: [], rachel: [] };
 
   /* maxresdefault 가 없는 영상은 처음부터 hqdefault 를 씁니다 (404 이미지 요청 방지) */
   var NO_MAXRES = { 'b051ktudQDQ': 1, '7AIdINjs9yg': 1, 'AC2Ws4U4Vns': 1, 'Qw89yOQfs_o': 1, 'gHxCIDyXLx8': 1,
@@ -2613,6 +2791,12 @@ const MSRACHEL = [
     s.kind = 'yt'; s.tab = 'pigeon'; s.read = true; s.id = 'pigeon:' + s.id; s.emoji = '🐦';
     if (!s.list) s.pic = ytPic(s.yt);
     ITEMS.pigeon.push(s);
+  });
+  /* v6 : 앨리펀트앤피기 — 예진 님이 보내주신 재생목록 순서 그대로, book 유형(그림 보며 듣기) */
+  ELEPHANT.forEach(function (s) {
+    s.kind = 'yt'; s.tab = 'elephant'; s.read = true; s.id = 'ep:' + s.id; s.emoji = '🐘';
+    s.pic = ytPic(s.yt);
+    ITEMS.elephant.push(s);
   });
 
   /* v4 : 넘버블록스 · 알파블록스 · 티시태시 · 미스레이첼 (영상 보며 듣기 · 귀로 먼저) */
@@ -2641,6 +2825,37 @@ const MSRACHEL = [
   function tabMeta(k) {
     for (var i = 0; i < TABS.length; i++) if (TABS[i].k === k) return TABS[i];
     return TABS[0];
+  }
+
+  /* ---------- 탭 순서 (v6 : 부모 설정에서 바꾼 순서를 그대로 씁니다) ---------- */
+  function defaultOrder() {
+    return TABS.map(function (t) { return t.k; });
+  }
+  /* 저장된 순서에서 모르는 키·중복을 걸러 내고, 빠진 탭은 기본 순서대로 뒤에 붙입니다 */
+  function sanitizeOrder(a) {
+    var out = [];
+    if (Array.isArray(a)) {
+      for (var i = 0; i < a.length; i++) {
+        if (typeof a[i] === 'string' && ITEMS[a[i]] && out.indexOf(a[i]) < 0) out.push(a[i]);
+      }
+    }
+    var d = defaultOrder();
+    for (var j = 0; j < d.length; j++) if (out.indexOf(d[j]) < 0) out.push(d[j]);
+    return out;
+  }
+  function tabOrder() {
+    return (Array.isArray(S.tabOrder) && S.tabOrder.length === TABS.length) ? S.tabOrder : defaultOrder();
+  }
+  function orderedTabs() {
+    var order = tabOrder(), out = [];
+    for (var i = 0; i < order.length; i++) {
+      var t = tabMeta(order[i]);
+      if (t) out.push(t);
+    }
+    return out;
+  }
+  function seriesLine(sep) {
+    return orderedTabs().map(function (t) { return t.label; }).join(sep);
   }
   function artHTML(it) {
     if (it.art) return it.art;
@@ -2678,7 +2893,7 @@ const MSRACHEL = [
 
 
   /* ============================ 상태 ============================ */
-  var S = { favs: [], todayDate: '', todayIds: [], repeat: true, shuffle: false, tab: 'sss', last: null, kid: '' };
+  var S = { favs: [], todayDate: '', todayIds: [], repeat: true, shuffle: false, tab: 'sss', last: null, kid: '', tabOrder: null };
   function todayKey() {
     var d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -2708,6 +2923,7 @@ const MSRACHEL = [
         if (typeof o.tab === 'string') S.tab = o.tab;
         if (typeof o.last === 'string') S.last = o.last;
         if (typeof o.kid === 'string') S.kid = o.kid;
+        if (o.tabOrder) S.tabOrder = sanitizeOrder(o.tabOrder);
       } else {
         var old = localStorage.getItem('sss.songbook.v2');
         if (old) {
@@ -2779,7 +2995,7 @@ const MSRACHEL = [
         h1.classList.toggle('xlong', t.length > 9);
       }
     }
-    document.title = t + ' · 슈퍼심플송 + 블루이 + 피존 + 넘버블록스 + 알파블록스 + 티시태시 + 미스레이첼';
+    document.title = t + ' · ' + seriesLine(' + ');
     var prev = $('#namePrev');
     if (prev) prev.innerHTML = '지금 제목 · <b>' + esc(t) + '</b>';
   }
@@ -2796,10 +3012,12 @@ const MSRACHEL = [
   }
 
   function renderTabs() {
-    tabsEl.innerHTML = TABS.map(function (t) {
+    tabsEl.innerHTML = orderedTabs().map(function (t) {
       return '<button class="tab' + (S.tab === t.k ? ' on' : '') + '" data-tab="' + t.k + '">' +
         '<span class="emoji">' + t.emoji + '</span>' + t.label + '</button>';
     }).join('');
+    var bs = $('#brandSub');
+    if (bs) bs.textContent = seriesLine('·');
     var l = $('#playAllLabel');
     if (l) l.textContent = (S.tab === 'sss' ? '36곡' : ITEMS[S.tab].length + '개') + ' 이어 듣기';
     var onTab = tabsEl.querySelector('.tab.on');
@@ -2875,6 +3093,10 @@ const MSRACHEL = [
     } else if (S.tab === 'number' || S.tab === 'alpha') {
       n.innerHTML = '<b>공식 채널의 숫자·글자 애니메이션이에요.</b> 한 편 안에 3~5분짜리 에피소드가 3편씩 들어 있어요.<br>' +
         '처음엔 귀로만 듣고, 아이가 그림을 궁금해하면 <b>📺 영상 보며 듣기</b>를 눌러 주세요.<br>와이파이가 연결되어 있어야 재생됩니다.';
+    } else if (S.tab === 'elephant') {
+      n.innerHTML = '<b>Mo Willems의 Elephant &amp; Piggie 그림책 리드얼라우드예요.</b> 예진 님이 보내주신 Storytime Read Alouds 재생목록 30편을 그 순서 그대로 담았어요.<br>' +
+        '아이가 그림을 보고 싶어 하면 <b>📺 그림 보며 듣기</b>, 더 크게 보고 싶으면 영상 화면의 <b>⛶ 전체화면</b>을 눌러 주세요.<br>' +
+        '광고가 나오면 Brave 브라우저로 열면 걸러집니다.';
     } else if (S.tab === 'tish' || S.tab === 'rachel') {
       n.innerHTML = '<b>공식 영어 채널의 학습 영상이에요.</b> 티시태시는 5분 내외 본편, 미스레이첼은 30분~1시간짜리 긴 영상도 있어요.<br>' +
         '아이가 그림을 보고 싶어 하면 <b>📺 영상 보며 듣기</b>를 눌러 주세요.<br>광고가 나오면 Brave 브라우저로 열면 걸러집니다.';
@@ -3015,14 +3237,36 @@ const MSRACHEL = [
       yt = new YT.Player('ytFrame', {
         height: '180', width: '320',
         playerVars: {
-          playsinline: 1, controls: 0, rel: 0, modestbranding: 1,
-          iv_load_policy: 3, disablekb: 1, fs: 0, autoplay: 0
+          playsinline: 1, controls: 1, rel: 0, modestbranding: 1,
+          iv_load_policy: 3, disablekb: 1, fs: 1, autoplay: 0,
+          enablejsapi: 1, origin: location.origin
         },
         events: { onReady: onYtReady, onStateChange: onYtState, onError: onYtError }
       });
+      /* v6 : 유튜브 플레이어 자체의 전체화면 버튼이 살아나도록 iframe 속성을 직접 보강 */
+      setTimeout(allowFullscreenIframe, 60);
+      setTimeout(allowFullscreenIframe, 500);
     } catch (e) {
       setTimeout(createYT, 700);
     }
+  }
+
+  function ytIframe() {
+    var host = document.getElementById('ytFrame');
+    if (host && host.tagName === 'IFRAME') return host;   /* 유튜브 API 가 div 를 iframe 으로 바꿔 놓습니다 */
+    return document.querySelector('#ytFrame iframe');
+  }
+
+  function allowFullscreenIframe() {
+    var ifr = ytIframe();
+    if (!ifr) return;
+    try {
+      ifr.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write; gyroscope');
+      ifr.setAttribute('allowfullscreen', '');
+      ifr.setAttribute('webkitallowfullscreen', '');
+      ifr.setAttribute('mozallowfullscreen', '');
+      ifr.setAttribute('frameborder', '0');
+    } catch (e) {}
   }
 
   function onYtReady() {
@@ -3290,6 +3534,8 @@ const MSRACHEL = [
     on = !!on;
     if (on) {
       if (!cur) { var f = currentList()[0]; if (f) playItem(f); }
+    } else {
+      exitFullscreen();   /* v6 : 영상 화면을 닫으면 전체화면도 같이 나옵니다 */
     }
     document.body.classList.toggle('peeking', on);
     $('#ytSlot').classList.toggle('peek', on);
@@ -3304,7 +3550,78 @@ const MSRACHEL = [
                           : (isShow ? '📺 영상 보며 듣기' : '📺 그림 보며 듣기');
     }
     if (on && !silent) toast(isShow ? '영상은 잠깐만 보고, 끄면 다시 귀로 들어요' : '그림은 잠깐만 보고, 끄면 다시 귀로 들어요');
+    syncFullBtn();
   }
+
+  /* ============================ 전체화면 (v6) ============================ */
+  /* 아이폰 사파리는 div 에 requestFullscreen 이 없어서, 안 되면 같은 모양의 CSS 꽉찬 화면(body.fs-css)으로 띄웁니다. */
+  var fsCss = false;
+
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!(el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen || el.msRequestFullscreen);
+  }
+  function fsNow() {
+    var d = document;
+    return !!(d.fullscreenElement || d.webkitFullscreenElement || d.mozFullScreenElement || d.msFullscreenElement || fsCss);
+  }
+  function syncFullBtn() {
+    var b = $('#btnFull');
+    if (!b) return;
+    var on = fsNow();
+    b.classList.toggle('on', on);
+    b.textContent = on ? '⤡ 전체화면 나가기' : '⛶ 전체화면';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.body.classList.toggle('fs-on', on);
+  }
+
+  function enterFullscreen() {
+    var el = document.documentElement;
+    if (fsSupported()) {
+      try {
+        var req = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen || el.msRequestFullscreen;
+        var p = req.call(el);
+        if (p && p.catch) p.catch(function () { fsCss = true; syncFullBtn(); });
+        setTimeout(syncFullBtn, 120);
+        /* 브라우저가 조용히 거부하는 경우까지 받아내기 */
+        setTimeout(function () {
+          if (!document.fullscreenElement && !document.webkitFullscreenElement) { fsCss = true; syncFullBtn(); }
+        }, 340);
+        return;
+      } catch (e) {}
+    }
+    fsCss = true;   /* 아이폰 사파리 : CSS 로 화면 꿉 채우기 */
+    syncFullBtn();
+  }
+
+  function exitFullscreen() {
+    var d = document;
+    if (fsCss) { fsCss = false; syncFullBtn(); }
+    var curFs = d.fullscreenElement || d.webkitFullscreenElement;
+    if (curFs) {
+      try {
+        var ex = d.exitFullscreen || d.webkitExitFullscreen || d.webkitCancelFullScreen || d.msExitFullscreen;
+        if (ex) ex.call(d);
+      } catch (e) {}
+    }
+    setTimeout(syncFullBtn, 120);
+  }
+
+  function toggleFullscreen() {
+    if (fsNow()) exitFullscreen();
+    else enterFullscreen();
+  }
+
+  ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(function (ev) {
+    document.addEventListener(ev, function () {
+      syncFullBtn();
+      /* 전체화면에서 나오면 영상 화면은 그대로 두고 크기만 원래대로 */
+    });
+  });
+  /* 아이폰에서 회전해도 플레이어가 화면을 다시 채우도록 */
+  ['orientationchange', 'resize'].forEach(function (ev) {
+    window.addEventListener(ev, function () { setTimeout(function () { try { syncFullBtn(); } catch (e) {} }, 260); });
+  });
 
   /* ============================ 화면 잠금 ============================ */
   function lockScreen() {
@@ -3428,6 +3745,8 @@ const MSRACHEL = [
   function openSheet() {
     var ki = $('#kidInput');
     if (ki) ki.value = S.kid || '';
+    draftOrder = tabOrder().slice();   /* v6 : 지금 순서에서 시작 */
+    renderTabOrder();
     syncTitle();
     $('#sheet').classList.add('open');
     $('#sheetBack').classList.add('open');
@@ -3533,6 +3852,81 @@ const MSRACHEL = [
   $('#toolLock').addEventListener('click', lockScreen);
   $('#peekClose').addEventListener('click', function () { setPeek(false); });
   $('#peekBackdrop').addEventListener('click', function () { setPeek(false); });
+  $('#btnFull').addEventListener('click', function (e) {
+    e.stopPropagation();
+    toggleFullscreen();
+  });
+
+  /* ---------- 탭 순서 정하기 (v6) ---------- */
+  var draftOrder = null;
+
+  function renderTabOrder() {
+    var ul = $('#tabOrderList');
+    if (!ul) return;
+    if (!draftOrder) draftOrder = tabOrder().slice();
+    ul.innerHTML = draftOrder.map(function (k, i) {
+      var t = tabMeta(k);
+      var first = i === 0, last = i === draftOrder.length - 1;
+      return '<li class="to-item" data-k="' + k + '">' +
+        '<span class="to-no">' + (i + 1) + '</span>' +
+        '<span class="to-emoji">' + t.emoji + '</span>' +
+        '<span class="to-name">' + esc(t.label) + '</span>' +
+        '<span class="to-ctrl">' +
+          '<button type="button" class="to-btn to-up' + (first ? ' off' : '') + '" data-dir="-1"' + (first ? ' disabled' : '') +
+            ' aria-label="' + esc(t.label) + ' 위로">▲</button>' +
+          '<button type="button" class="to-btn to-down' + (last ? ' off' : '') + '" data-dir="1"' + (last ? ' disabled' : '') +
+            ' aria-label="' + esc(t.label) + ' 아래로">▼</button>' +
+        '</span>' +
+      '</li>';
+    }).join('');
+    var hint = $('#tabOrderHint');
+    if (hint) {
+      hint.textContent = draftOrder.join('|') === defaultOrder().join('|')
+        ? '지금은 기본 순서예요.'
+        : '바꾼 순서는 「저장」을 누르면 위쪽 탭에 바로 반영돼요.';
+    }
+  }
+
+  function moveTab(k, dir) {
+    if (!draftOrder) draftOrder = tabOrder().slice();
+    var i = draftOrder.indexOf(k), j = i + dir;
+    if (i < 0 || j < 0 || j >= draftOrder.length) return;
+    var tmp = draftOrder[i];
+    draftOrder[i] = draftOrder[j];
+    draftOrder[j] = tmp;
+    renderTabOrder();
+  }
+
+  function saveTabOrder() {
+    if (!draftOrder) return;
+    S.tabOrder = sanitizeOrder(draftOrder);
+    draftOrder = S.tabOrder.slice();
+    saveState();
+    renderTabs();
+    renderTabOrder();
+    toast('탭 순서를 저장했어요 · 위쪽 탭에 바로 반영됐어요');
+  }
+
+  function resetTabOrder() {
+    draftOrder = defaultOrder();
+    renderTabOrder();
+    toast('기본 순서로 되돌렸어요 · 「저장」을 눌러 주세요');
+  }
+
+  var toList = $('#tabOrderList');
+  if (toList) {
+    toList.addEventListener('click', function (e) {
+      var b = e.target.closest('.to-btn');
+      if (!b || b.disabled) return;
+      var li = e.target.closest('.to-item');
+      if (!li) return;
+      moveTab(li.dataset.k, parseInt(b.dataset.dir, 10));
+    });
+  }
+  var toSave = $('#tabOrderSave');
+  if (toSave) toSave.addEventListener('click', saveTabOrder);
+  var toReset = $('#tabOrderReset');
+  if (toReset) toReset.addEventListener('click', resetTabOrder);
 
   $('#btnSettingsLib').addEventListener('click', askSettings);
   $('#btnLockLib').addEventListener('click', lockScreen);
@@ -3592,6 +3986,7 @@ const MSRACHEL = [
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
+      if (fsNow()) { exitFullscreen(); return; }
       if ($('#puzzle').classList.contains('open')) closePuzzle();
       else if (document.body.classList.contains('peeking')) setPeek(false);
       else if ($('#sheet').classList.contains('open')) closeSheet();
@@ -3614,6 +4009,8 @@ const MSRACHEL = [
   });
 
   renderLibrary();
+  renderTabOrder();
+  syncFullBtn();
   syncTitle();
   syncRepeatUI();
   updateTimerUI();
