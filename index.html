@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#FFF9F1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="소미 노래책 v2 — 슈퍼심플송 36곡 · AI 영어동요 4곡 · 블루이 20권 · 피존 9권. 아이는 귀로 듣고, 엄마는 가사를 봅니다.">
-<title>우리 아이 노래책 v2 · 슈퍼심플송 + AI 동요 + 블루이 + 피존</title>
+<meta name="description" content="소미 노래책 v4 — 슈퍼심플송 36곡 · AI 영어동요 4곡 · 블루이 20권 · 피존 10권 · 넘버블록스 31편 · 알파블록스 26편 · 티시태시 61편 · 미스레이첼 40편. 아이는 귀로 듣고, 엄마는 가사를 봅니다. 부모 설정에서 아이 이름을 넣고, 잠금은 어른 확인 문제로 풀어요.">
+<title>우리 아이 노래책 v4 · 슈퍼심플송 + AI 동요 + 블루이 + 피존 + 넘버블록스 + 알파블록스 + 티시태시 + 미스레이첼</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFEFD9'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23E9825B'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -538,6 +538,186 @@
   /* 가이드 숨김 상태 */
   .hidden{display:none !important;}
 
+
+  /* ================= v3 추가분 : 부모 설정 · 아이 이름 · 어른 확인 ================= */
+
+  /* 헤더 : 제목이 길어져도 한 줄 유지 */
+  .brand-txt{flex:1;min-width:0;}
+  #bookH1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:font-size .18s ease;}
+  #bookH1.long{font-size:17px;letter-spacing:-.5px;}
+  #bookH1.xlong{font-size:15.5px;letter-spacing:-.6px;}
+  #bookH1.pop{animation:bookPop .6s cubic-bezier(.22,1,.36,1);}
+  @keyframes bookPop{
+    0%{transform:scale(1);}
+    28%{transform:scale(1.07);color:#B4572F;}
+    100%{transform:scale(1);}
+  }
+  #bookH1{transform-origin:left center;}
+
+  /* 헤더 잠금 버튼 : '오늘 들은 곡' 옆에 눈에 띄게, 이름표까지 */
+  .toprow{display:flex;align-items:center;gap:8px;margin-top:14px;}
+  .toprow .todayline{margin-top:0;flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+  .lock-pill{
+    margin-left:auto;flex:0 0 auto;
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:12.5px;font-weight:850;letter-spacing:-.2px;color:#8A4F2A;
+    background:linear-gradient(150deg,#FFE3BF,#FFC894);border:1px solid #F2C79B;
+    padding:8px 14px 8px 12px;border-radius:999px;
+    box-shadow:0 9px 16px -12px rgba(200,120,60,.95), inset 0 1px 0 rgba(255,255,255,.75);
+    transition:transform .15s ease, background .2s;
+  }
+  .lock-pill .lp-ico{font-size:13px;line-height:1;}
+  .lock-pill:active{transform:scale(.95);background:#FFD9AC;}
+
+  /* 부모 설정 시트 머리 */
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .sheet-badge{
+    font-size:10.5px;font-weight:850;letter-spacing:.2px;color:#B4572F;
+    background:#FFE4C8;padding:4px 9px;border-radius:999px;white-space:nowrap;
+  }
+
+  /* 아이 이름 */
+  .namebox{
+    background:#FFF6EA;border:1px solid #F3E2CC;border-radius:18px;
+    padding:14px 15px 12px;margin:2px 0 6px;
+  }
+  .namebox label{
+    display:block;font-size:11.5px;font-weight:850;letter-spacing:.3px;
+    color:#9A7B5D;margin-bottom:8px;
+  }
+  .name-row{display:flex;gap:8px;}
+  #kidInput{
+    flex:1;min-width:0;width:100%;
+    font-size:16px;font-weight:750;letter-spacing:-.2px;color:var(--ink);
+    background:#fff;border:1.5px solid #EADAC4;border-radius:13px;padding:11px 13px;
+    -webkit-appearance:none;appearance:none;
+  }
+  #kidInput::placeholder{color:#C6B49E;font-weight:650;}
+  #kidInput:focus{outline:none;border-color:#F0B583;box-shadow:0 0 0 3px rgba(255,206,160,.35);}
+  .name-save{
+    flex:0 0 auto;font-size:12.5px;font-weight:850;color:#fff;
+    background:linear-gradient(150deg,#F3A96F,#E4834E);
+    padding:0 17px;border-radius:13px;letter-spacing:-.1px;
+    box-shadow:0 10px 18px -12px rgba(200,110,50,.95);
+    transition:transform .15s ease;
+  }
+  .name-save:active{transform:scale(.95);}
+  .name-prev{margin-top:10px;font-size:12px;font-weight:750;color:#8A7561;letter-spacing:-.1px;}
+  .name-prev b{color:#B4572F;}
+  .name-hint{margin-top:5px;font-size:10.5px;color:#B6A18A;line-height:1.65;letter-spacing:-.1px;}
+
+  /* 잠금 화면 안내문 : 세 줄로 또렷하게 */
+  .lock-hint{max-width:280px;line-height:1.85;}
+
+  /* 어른 확인 : 더하기 문제 */
+  .puzzle-back{
+    position:fixed;inset:0;z-index:255;background:rgba(38,30,48,.55);
+    opacity:0;pointer-events:none;transition:opacity .25s;
+    -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  }
+  .puzzle-back.open{opacity:1;pointer-events:auto;}
+  .puzzle{
+    position:fixed;z-index:260;left:50%;top:50%;
+    width:min(88vw,340px);
+    transform:translate(-50%,-46%) scale(.96);
+    background:var(--paper);border-radius:26px;padding:22px 20px 16px;
+    box-shadow:0 34px 64px -32px rgba(20,12,30,.75);
+    text-align:center;opacity:0;pointer-events:none;
+    transition:opacity .24s, transform .3s cubic-bezier(.22,1,.36,1);
+  }
+  .puzzle.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1);}
+  .pz-ico{
+    width:52px;height:52px;border-radius:50%;margin:0 auto 11px;
+    display:grid;place-items:center;font-size:23px;
+    background:#FFF0DE;border:1px solid #F3DFC6;
+  }
+  .puzzle h2{font-size:17px;font-weight:850;letter-spacing:-.3px;}
+  .pz-sub{
+    font-size:11.5px;color:var(--soft);line-height:1.6;margin-top:5px;
+    padding:0 6px;letter-spacing:-.1px;
+  }
+  .pz-q{
+    font-size:31px;font-weight:850;letter-spacing:-.6px;color:#5B3A24;
+    margin:15px 0 12px;font-variant-numeric:tabular-nums;
+  }
+  .pz-row{display:flex;gap:8px;}
+  #pzInput{
+    flex:1;min-width:0;
+    text-align:center;font-size:20px;font-weight:800;letter-spacing:1px;color:var(--ink);
+    background:#fff;border:1.5px solid #EADAC4;border-radius:14px;padding:11px 8px;
+    -webkit-appearance:none;appearance:none;
+  }
+  #pzInput::placeholder{font-size:14px;font-weight:700;letter-spacing:0;color:#C6B49E;}
+  #pzInput:focus{outline:none;border-color:#F0B583;box-shadow:0 0 0 3px rgba(255,206,160,.35);}
+  .pz-ok{
+    flex:0 0 auto;font-size:14px;font-weight:850;color:#fff;
+    background:linear-gradient(150deg,#F3A96F,#E4834E);
+    padding:0 20px;border-radius:14px;
+    box-shadow:0 12px 20px -13px rgba(200,110,50,.98);
+    transition:transform .15s ease;
+  }
+  .pz-ok:active{transform:scale(.95);}
+  .pz-msg{min-height:18px;margin-top:10px;font-size:11.5px;font-weight:750;color:var(--soft);line-height:1.5;}
+  .pz-msg.bad{color:#C9603F;}
+  .pz-msg.good{color:#4E8A6B;}
+  .pz-cancel{margin-top:4px;font-size:11.5px;font-weight:750;color:#A08B76;padding:8px 16px;}
+  .pz-cancel:active{transform:scale(.96);}
+  .puzzle.shake{animation:pzShake .4s;}
+  @keyframes pzShake{
+    0%,100%{transform:translate(-50%,-50%) scale(1);}
+    22%{transform:translate(-54%,-50%) scale(1);}
+    62%{transform:translate(-46%,-50%) scale(1);}
+  }
+  /* 아주 작은 화면 */
+  @media(max-height:660px){
+    .puzzle{padding:18px 18px 12px;}
+    .pz-q{font-size:27px;margin:12px 0 10px;}
+    .pz-ico{display:none;}
+  }
+
+
+  /* ================= v4 추가분 : 8개 탭 바 · 긴 목록 ================= */
+
+  /* 탭이 8개라 가로 스크롤 — 손가락으로 밀어 넘기고, 스크롤바는 숨깁니다 */
+  .tabs{
+    gap:6px;
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scroll-padding:0 16px;
+    padding:10px 16px 10px 14px;
+    /* 양쪽 끝을 부드럽게 — 넘길 탭이 있다는 표시 */
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 18px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 18px),transparent 100%);
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    font-size:12px;padding:9px 11px;gap:4px;
+  }
+  .tab .emoji{font-size:13px;line-height:1;}
+
+  /* 헤더 부제 : 시리즈가 8개라 길어졌으니 두 줄까지 */
+  .brandline p{
+    white-space:normal;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    line-height:1.35;
+  }
+  /* 카드 썸네일 : 유튜브 16:9 썸네일이 잘리지 않게 */
+  .card-art .art-img{width:100%;height:100%;object-fit:cover;display:block;}
+  /* 긴 제목(영어) 두 줄까지 */
+  .card-meta h3{word-break:break-word;}
+
+  /* 재생 화면 썸네일 */
+  #plArtSvg .art-img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  /* 8개 탭이 된 만큼 목록이 길어져도 스크롤이 부드럽게 */
+  #library{-webkit-overflow-scrolling:touch;}
+
+  /* 아주 좁은 화면(320px)에서 탭 글씨가 넘치지 않게 */
+  @media(max-width:360px){
+    .tab{font-size:11.5px;padding:8px 10px;}
+  }
+
 </style>
 </head>
 <body>
@@ -552,14 +732,17 @@
   <div class="wrap">
     <header class="brandline">
       <span class="logo">♪</span>
-      <div style="flex:1;min-width:0">
-        <h1>우리 아이 노래책<span class="ver">v2</span></h1>
-        <p id="brandSub">슈퍼심플송 · AI 동요 · 블루이 · 피존</p>
+      <div class="brand-txt">
+        <h1 id="bookH1"><span id="bookName">우리 아이 노래책</span><span class="ver">v4</span></h1>
+        <p id="brandSub">슈퍼심플송·AI 동요·블루이·피존·넘버블록스·알파블록스·티시태시·미스레이첼</p>
       </div>
-      <button class="icon-btn" id="btnSettingsLib" aria-label="엄마 메뉴">⚙️</button>
+      <button class="icon-btn" id="btnSettingsLib" aria-label="부모 설정">⚙️</button>
     </header>
 
-    <div class="todayline" id="todayLine">오늘은 아직 들은 곡이 없어요</div>
+    <div class="toprow">
+      <div class="todayline" id="todayLine">오늘은 아직 들은 곡이 없어요</div>
+      <button class="lock-pill" id="btnLockLib" aria-label="화면 잠금"><span class="lp-ico">🔒</span>잠금</button>
+    </div>
 
     <div class="hero">
       <svg class="hero-sky" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -579,8 +762,8 @@
         </g>
       </svg>
       <div class="hero-txt">
-        <span class="hero-kicker">귀로 듣는 영어 그림책</span>
-        <h2>화면은 가사만,<br>노래는 귀로 흘려듣기</h2>
+        <span class="hero-kicker">귀로 듣는 영어 영상</span>
+        <h2>화면은 가사만,<br>소리는 귀로 흘려듣기</h2>
         <button class="hero-btn" id="btnPlayAll"><span class="tri">▶</span> <span id="playAllLabel">36곡 연속 듣기</span></button>
       </div>
     </div>
@@ -692,12 +875,25 @@
 <div class="sheet-back" id="sheetBack"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
   <div class="grab"></div>
-  <h2>엄마 메뉴</h2>
+  <div class="sheet-head">
+    <h2>부모 설정</h2>
+    <span class="sheet-badge">🔐 어른만</span>
+  </div>
   <p class="sub">아이에게 보이는 화면과 재생 방식을 조용히 조절해요.</p>
+
+  <div class="namebox">
+    <label for="kidInput">아이 이름</label>
+    <div class="name-row">
+      <input id="kidInput" type="text" maxlength="12" placeholder="예: 소미" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+      <button class="name-save" id="kidSave">저장</button>
+    </div>
+    <p class="name-prev" id="namePrev">지금 제목 · <b>우리 아이 노래책</b></p>
+    <p class="name-hint">비워 두면 「우리 아이 노래책」으로 보여요. 친구에게 이 파일을 보내면, 친구는 여기서 자기 아이 이름만 넣어 쓰면 돼요.</p>
+  </div>
 
   <div class="row">
     <div class="r-ico">📺</div>
-    <div class="r-txt"><b>그림·영상 잠깐 보기</b><span>처음 배우는 곡만 1~2번 크게 보여 주고 다시 오디오로 돌아가요.</span></div>
+    <div class="r-txt"><b>그림·영상 잠깐 보기</b><span>처음 보는 영상만 1~2번 크게 보여 주고 다시 오디오로 돌아가요.</span></div>
     <button class="sw" id="swVideo" aria-label="영상 보기"></button>
   </div>
   <div class="row">
@@ -724,7 +920,7 @@
   </div>
   <div class="row">
     <div class="r-ico">🔒</div>
-    <div class="r-txt"><b>화면 잠금</b><span>아이가 화면을 눌러도 꺼지지 않아요. 엄마가 2초 꾹 누르면 풀려요.</span></div>
+    <div class="r-txt"><b>화면 잠금</b><span>아이가 화면을 눌러도 꺼지지 않아요. 엄마가 2초 꾹 누르고 더하기 문제를 풀면 풀려요.</span></div>
     <button class="icon-btn" id="sheetLock">🔒</button>
   </div>
   <div class="row">
@@ -735,7 +931,8 @@
 
   <p class="sheet-foot">
     슈퍼심플송은 공식 유튜브 채널 영상과 supersimple.com 가사를 따랐고, AI 동요 4곡은 이 페이지 안에 소리 파일이 들어 있어요.<br>
-    블루이·피존은 그림책 QR코드를 읽어 만든 유튜브 리딩 영상이에요. 소리는 아이폰 옆면 볼륨 버튼으로 조절해 주세요.
+    블루이·피존은 그림책 QR코드를 읽어 만든 유튜브 리딩 영상이고, 넘버블록스·알파블록스·티시태시·미스레이첼은 각 공식 유튜브 채널의 재생목록 순서를 그대로 담았어요.<br>
+    소리는 아이폰 옆면 볼륨 버튼으로 조절해 주세요.
   </p>
 </div>
 
@@ -759,8 +956,23 @@
       <svg class="ring" viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="46"/><circle class="ring-fg" cx="50" cy="50" r="46"/></svg>
       <span class="knob">🔒</span>
     </button>
-    <p class="lock-hint">화면을 막 눌러도 꺼지지 않아요<br><b>엄마는 2초 동안 꾹</b> 눌러 주세요</p>
+    <p class="lock-hint">화면을 막 눌러도 꺼지지 않아요<br><b>엄마는 2초 동안 꾹</b> 누르고<br>더하기 문제를 풀어 주세요</p>
   </div>
+</div>
+
+<!-- ===================== 어른 확인 (더하기 문제) ===================== -->
+<div class="puzzle-back" id="puzzleBack"></div>
+<div class="puzzle" id="puzzle" role="dialog" aria-modal="true" aria-labelledby="pzTitle">
+  <div class="pz-ico" id="pzIco">🔐</div>
+  <h2 id="pzTitle">어른 확인</h2>
+  <p class="pz-sub" id="pzSub">부모 설정을 열려면 더하기 문제를 풀어 주세요.</p>
+  <div class="pz-q" id="pzQ">14 + 23 = ?</div>
+  <div class="pz-row">
+    <input id="pzInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="정답" aria-label="정답">
+    <button class="pz-ok" id="pzOk">확인</button>
+  </div>
+  <p class="pz-msg" id="pzMsg" aria-live="polite"></p>
+  <button class="pz-cancel" id="pzCancel">취소</button>
 </div>
 
 <div id="toast"></div>
@@ -3339,23 +3551,207 @@ const PIGEON = [
 
 </script>
 <script>
+/* ===== v4 추가 데이터 : 넘버블록스 31 · 알파블록스 26 · 티시태시 61 · 미스레이첼 40 ===== */
+/* 모든 영상은 공식 채널이며 oEmbed HTTP 200 OK 로 확인한 것만 넣었습니다. */
+const NUMBERBLOCKS = [
+  { yt: "fC_0LqcEsu8", t: "Red Level One · Episodes 1-3", ko: "레벨 1 빨강 · 1~3화" },
+  { yt: "IgFpwMNTFxI", t: "Red Level One · Episodes 4-6", ko: "레벨 1 빨강 · 4~6화" },
+  { yt: "8iu0Qm1AjN8", t: "Red Level One · Episodes 7-9", ko: "레벨 1 빨강 · 7~9화" },
+  { yt: "T4bBNn_zxVI", t: "Red Level One · Episodes 10-12", ko: "레벨 1 빨강 · 10~12화" },
+  { yt: "Uae9Qx1Rk64", t: "Red Level One · Episodes 13-15", ko: "레벨 1 빨강 · 13~15화" },
+  { yt: "i5SWeS3lby4", t: "Red Level One · Episodes 16-18", ko: "레벨 1 빨강 · 16~18화" },
+  { yt: "7MYnKSfyUqU", t: "Level 1 (Red) · Episodes 19-20", ko: "레벨 1 빨강 · 19~20화" },
+  { yt: "2mQ0JtlddLI", t: "Orange Level Two · Episodes 1-3", ko: "레벨 2 주황 · 1~3화" },
+  { yt: "WmOenBwXdw4", t: "Orange Level Two · Episodes 4-6", ko: "레벨 2 주황 · 4~6화" },
+  { yt: "JVzJWPv8Bwk", t: "Orange Level Two · Episodes 7, 9, 10", ko: "레벨 2 주황 · 7, 9, 10화" },
+  { yt: "IH7C4HJ3FLU", t: "Orange Level Two · Episodes 11-13", ko: "레벨 2 주황 · 11~13화" },
+  { yt: "YRmbU4Wr6q4", t: "Orange Level Two · Episodes 14-16", ko: "레벨 2 주황 · 14~16화" },
+  { yt: "BXDJAw7_FPM", t: "Orange Level Two · Episodes 17-19", ko: "레벨 2 주황 · 17~19화" },
+  { yt: "BBiEs04U7g0", t: "Orange Level Two · Episodes 20-22", ko: "레벨 2 주황 · 20~22화" },
+  { yt: "wnLrORvpMnE", t: "Orange Level Two · Episodes 23-25", ko: "레벨 2 주황 · 23~25화" },
+  { yt: "fqAb1haGIw4", t: "Orange Level Two · Episodes 26-28", ko: "레벨 2 주황 · 26~28화" },
+  { yt: "f9Zd-3VxR4g", t: "Orange Level Two · Episodes 29-30", ko: "레벨 2 주황 · 29~30화" },
+  { yt: "ppkPZoQx_n4", t: "Yellow Level Three · Episodes 1-3", ko: "레벨 3 노랑 · 1~3화" },
+  { yt: "6kh19X-t9Yk", t: "Yellow Level Three · Episodes 4-6", ko: "레벨 3 노랑 · 4~6화" },
+  { yt: "bOanUHmUtEc", t: "Yellow Level Three · Episodes 7-9", ko: "레벨 3 노랑 · 7~9화" },
+  { yt: "EVHG5Dd0srI", t: "Yellow Level Three · Episodes 10-12", ko: "레벨 3 노랑 · 10~12화" },
+  { yt: "RrAiGV2qRmA", t: "Yellow Level Three · Episodes 13-15", ko: "레벨 3 노랑 · 13~15화" },
+  { yt: "z3bdDLaJBKc", t: "Yellow Level Three · Episodes 16-18", ko: "레벨 3 노랑 · 16~18화" },
+  { yt: "jcpnGuQn0z8", t: "Yellow Level Three · Episodes 19-21", ko: "레벨 3 노랑 · 19~21화" },
+  { yt: "Y_A3hT-evl0", t: "Yellow Level Three · Episodes 22-24", ko: "레벨 3 노랑 · 22~24화" },
+  { yt: "nXWDABdicrI", t: "Yellow Level Three · Episodes 25-27", ko: "레벨 3 노랑 · 25~27화" },
+  { yt: "cFmwbwLE2I8", t: "Yellow Level Three · Episodes 28-30", ko: "레벨 3 노랑 · 28~30화" },
+  { yt: "wypTamhidkM", t: "Green Level Four · Episodes 1-3", ko: "레벨 4 초록 · 1~3화" },
+  { yt: "qOA-XDvtXFI", t: "Green Level Four · Episodes 4-5", ko: "레벨 4 초록 · 4~5화" },
+  { yt: "57n4EpciuCw", t: "Blue Level Five · Episodes 1-3", ko: "레벨 5 파랑 · 1~3화" },
+  { yt: "45tSUECyeC4", t: "Blue Level Five · Episodes 4-5", ko: "레벨 5 파랑 · 4~5화" },
+];
+
+const ALPHABLOCKS = [
+  { yt: "xk8gJclqgR0", t: "Learn the Alphabet! · ABCs", ko: "알파벳 배우기 · ABC" },
+  { yt: "B8Wf1EadpqE", t: "Red Level One · Episodes 1-3", ko: "레벨 1 빨강 · 1~3화" },
+  { yt: "EtWeUgRyb28", t: "Red Level One · Episodes 4-6", ko: "레벨 1 빨강 · 4~6화" },
+  { yt: "xTXnLNQjpIk", t: "Red Level One · Episodes 7-9", ko: "레벨 1 빨강 · 7~9화" },
+  { yt: "ki7zcigVlKo", t: "Red Level One · Episodes 10-12", ko: "레벨 1 빨강 · 10~12화" },
+  { yt: "o9BaJmEQrmc", t: "Red Level One · Episodes 13-15", ko: "레벨 1 빨강 · 13~15화" },
+  { yt: "RNAJQjN2VPE", t: "Red Level One · Episodes 16-18", ko: "레벨 1 빨강 · 16~18화" },
+  { yt: "WMhNV50ekJ8", t: "Orange Level Two · Episodes 1-3", ko: "레벨 2 주황 · 1~3화" },
+  { yt: "ZrGRs9QGmmk", t: "Orange Level Two · Episodes 4-6", ko: "레벨 2 주황 · 4~6화" },
+  { yt: "qfmBrkC4dKw", t: "Orange Level Two · Episodes 7-9", ko: "레벨 2 주황 · 7~9화" },
+  { yt: "xZVbQB4nuGc", t: "Orange Level Two · Episodes 10-12", ko: "레벨 2 주황 · 10~12화" },
+  { yt: "qrb2456moQE", t: "Orange Level Two · Episodes 13-15", ko: "레벨 2 주황 · 13~15화" },
+  { yt: "48kGZNk4cpU", t: "Orange Level Two · Episodes 16-17", ko: "레벨 2 주황 · 16~17화" },
+  { yt: "lSuC-At_Ozk", t: "Yellow Level Three · Episodes 1-3", ko: "레벨 3 노랑 · 1~3화" },
+  { yt: "Wp3va0hNI4w", t: "Yellow Level Three · Episodes 4-6", ko: "레벨 3 노랑 · 4~6화" },
+  { yt: "UzuPWBRkCYE", t: "Yellow Level Three · Episodes 7-9", ko: "레벨 3 노랑 · 7~9화" },
+  { yt: "Dynr1B1KKEw", t: "Yellow Level Three · Episodes 10-12", ko: "레벨 3 노랑 · 10~12화" },
+  { yt: "MfqlWu1fR_k", t: "Yellow Level Three · Episodes 13-14", ko: "레벨 3 노랑 · 13~14화" },
+  { yt: "x6o_ZuELahQ", t: "Yellow Level Three · Episodes 15-16", ko: "레벨 3 노랑 · 15~16화" },
+  { yt: "t9U7_YM2_a8", t: "Letter Blends · How to End a Word", ko: "블렌드 · 단어 끝소리" },
+  { yt: "-5ugfD5qkTU", t: "Letter Blends · Making a Word", ko: "블렌드 · 단어 만들기" },
+  { yt: "jYs8vju3GHk", t: "Green Level Four · Episodes 1-3", ko: "레벨 4 초록 · 1~3화" },
+  { yt: "aMFlc-Ckbsw", t: "Green Level Four · Episodes 4-6", ko: "레벨 4 초록 · 4~6화" },
+  { yt: "BXl8VrcCpK8", t: "Green Level Four · Episodes 7-9", ko: "레벨 4 초록 · 7~9화" },
+  { yt: "Tp8AA9SlP10", t: "Green Level Four · Episodes 10-11", ko: "레벨 4 초록 · 10~11화" },
+  { yt: "pVJe6N9oWb4", t: "Green Level Four · Episodes 12-13", ko: "레벨 4 초록 · 12~13화" },
+];
+
+const TISHTASH = [
+  { yt: "q2pos326tY0", t: "Ep. 1 · Traffic Jam", ko: "1화 · 교통 체증" },
+  { yt: "ZmLKyDADJMU", t: "Ep. 2 · A Fair Share", ko: "2화 · 공평하게 나누기" },
+  { yt: "7mEndzqNEV8", t: "Ep. 3 · Bobby's Cookie · The Ant's Cookie", ko: "3화 · 바비의 과자" },
+  { yt: "lTNHnqrnMus", t: "Ep. 4 · Space Frame Jungle Gym", ko: "4화 · 우주 정글짐" },
+  { yt: "ob8wF3lYsmg", t: "Ep. 5 · Not My Fault", ko: "5화 · 내가 안 그랬어요" },
+  { yt: "kwv84m0pVVQ", t: "Episodes 1-5 · 25 min", ko: "1~5화 몰아보기" },
+  { yt: "CosPz6Oj-iM", t: "Ep. 6 · A Sleepless Night", ko: "6화 · 잠 못 드는 밤" },
+  { yt: "vMJXczAlC20", t: "Ep. 7 · Weekly Shop", ko: "7화 · 주말 장보기" },
+  { yt: "oby3h2nhmd0", t: "Ep. 8 · Copycat Bro", ko: "8화 · 따라쟁이 바비" },
+  { yt: "wBM3gpXzo58", t: "Ep. 9 · Lights Out · Treasure Hunt", ko: "9화 · 보물을 찾아서" },
+  { yt: "sDVdV6gLfkY", t: "Ep. 10 · The Missing Tortoise", ko: "10화 · 사라진 거북이" },
+  { yt: "fvQ1NHdbyoI", t: "Episodes 6-10 · 25 min", ko: "6~10화 몰아보기" },
+  { yt: "OCVXdi2zJZs", t: "Ep. 11 · Piano Valley", ko: "11화 · 피아노 계곡" },
+  { yt: "qwet6xzxU1w", t: "Ep. 12 · Bobby World", ko: "12화 · 바비의 세상" },
+  { yt: "Nss7tDyJt-s", t: "Ep. 13 · Not My Birthday · Toby's Party", ko: "13화 · 토비의 생일파티" },
+  { yt: "TFOpR1d2k1s", t: "Ep. 14 · Never Ending Question", ko: "14화 · 궁금한 게 많아요" },
+  { yt: "NpJ06maYCRU", t: "Ep. 15 · Fish Cake", ko: "15화 · 물고기 케이크" },
+  { yt: "ZB17lOiTItE", t: "Episodes 11-15 · 25 min", ko: "11~15화 몰아보기" },
+  { yt: "Y4VgwYwJRCg", t: "Ep. 16 · Babysitting Bobby", ko: "16화 · 바비 돌보기" },
+  { yt: "pFTrmLQIRs8", t: "Ep. 17 · Monday", ko: "17화 · 월요일 아침" },
+  { yt: "_8OPC8VZ-EI", t: "Ep. 18 · Play With Us", ko: "18화 · 아빠는 힘들어" },
+  { yt: "_psG5dFtn9M", t: "Ep. 20 · Comic Cut", ko: "20화 · 우주댕 영웅" },
+  { yt: "N0UOjpIp2mc", t: "Ep. 21 · Jail Break", ko: "21화 · 수잔을 구해라" },
+  { yt: "YtS06IAnJW8", t: "Episodes 16-21 · 25 min", ko: "16~21화 몰아보기" },
+  { yt: "X_JFc4qPTxk", t: "Ep. 22 · Cloud Giant", ko: "22화 · 구름 거인" },
+  { yt: "-xgBfGX2gx0", t: "Ep. 23 · Germ Busters", ko: "23화 · 세균 퇴치" },
+  { yt: "Rl6v0CKR2RI", t: "Ep. 24 · Myself in the Future", ko: "24화 · 미래의 나" },
+  { yt: "cKRMj1yCa2A", t: "Ep. 25 · The Detective Agency", ko: "25화 · 탐정 사무소" },
+  { yt: "3Yf7xkZMclY", t: "Ep. 26 · I Don't Like New Foods", ko: "26화 · 새로운 음식이 싫어요" },
+  { yt: "-JB9Z8Dp-lI", t: "Ep. 27 · Shadow House", ko: "27화 · 그림자 집" },
+  { yt: "aa8UxU5uqaE", t: "Ep. 28 · All At Sea", ko: "28화 · 바닷속 보물" },
+  { yt: "WuYYklGd75w", t: "Ep. 29 · Snakes and Ladders", ko: "29화 · 이기고 말 거야" },
+  { yt: "bSxRPHt8VSE", t: "Ep. 30 · What Goes Up", ko: "30화 · 높이 날아라" },
+  { yt: "UQl9BdUzs9c", t: "Ep. 31 · Kimchi Lava", ko: "31화 · 김치 용암" },
+  { yt: "8eatbdyVLpY", t: "Ep. 32 · Garden Zoo", ko: "32화 · 정원 동물원" },
+  { yt: "NXOTuvi0rFg", t: "Ep. 33 · Mathematics Jail", ko: "33화 · 수학 감옥" },
+  { yt: "dXCcmCIIu5o", t: "Ep. 34 · Icebox Expedition", ko: "34화 · 아이스박스 원정대" },
+  { yt: "gNoeenQ0SUw", t: "Ep. 35 · Tish the Great", ko: "35화 · 대마법사 티시" },
+  { yt: "bTs5vLUz-ug", t: "Episodes 26-30 · 25 min", ko: "26~30화 몰아보기" },
+  { yt: "xgvwgYa1-Tg", t: "Ep. 19 · Halloween Costume", ko: "19화 · 할로윈 의상 고르기" },
+  { yt: "7ctn-P0T-L4", t: "Ep. 36 · Jungle Shoes", ko: "36화 · 정글 신발" },
+  { yt: "AZdNUGRD2m0", t: "Ep. 37 · Team Work", ko: "37화 · 우리는 한 팀" },
+  { yt: "6Hwh1nP2PIw", t: "Episodes 31-35 · 25 min", ko: "31~35화 몰아보기" },
+  { yt: "bJDpsQto-50", t: "Ep. 38 · Tightrope · I'm Not Scared", ko: "38화 · 무섭지 않아요" },
+  { yt: "ZW5NPZo5op8", t: "Ep. 39 · The Pyramid Library", ko: "39화 · 피라미드 속으로" },
+  { yt: "Rw7RdmeX2e0", t: "Ep. 40 · Dino-Kite", ko: "40화 · 공룡 연" },
+  { yt: "nT86yk-Mmz0", t: "Episodes 36-40 · 25 min", ko: "36~40화 몰아보기" },
+  { yt: "o_ygVnXS4Eo", t: "Ep. 51 · Christmas Tree", ko: "51화 · 크리스마스트리" },
+  { yt: "_veUaSGUGa0", t: "Ep. 41 · The Oasis", ko: "41화 · 오아시스를 찾아서" },
+  { yt: "yKaYsSVwFAA", t: "Ep. 42 · Diving for Marbles", ko: "42화 · 구슬 찾기" },
+  { yt: "odJ5y0SrvXs", t: "Ep. 43 · Don't Be Sad", ko: "43화 · 슬퍼하지 마, 제피" },
+  { yt: "h6eUzHfMrHU", t: "Ep. 44 · Space Junkers", ko: "44화 · 우주 쓰레기 소탕 작전" },
+  { yt: "oDGxj6Pr2kg", t: "Ep. 45 · Sales Master", ko: "45화 · 판매왕 티시" },
+  { yt: "MNPknvSPDQY", t: "Episodes 41-45 · 25 min", ko: "41~45화 몰아보기" },
+  { yt: "VcKSAqIfFvA", t: "Ep. 46 · Wobbly Tooth", ko: "46화 · 흔들리는 이" },
+  { yt: "1k_qtkqlQYk", t: "Ep. 47 · Toward the Dessert Castle", ko: "47화 · 디저트 성으로" },
+  { yt: "iPw2s7cSp80", t: "Ep. 48 · Rainy Days Are Fun Too", ko: "48화 · 비 오는 날도 즐거워" },
+  { yt: "dOchxb4cew8", t: "Ep. 49 · Mum's Present", ko: "49화 · 엄마 선물 고르기" },
+  { yt: "QKoZBrIOK7M", t: "Ep. 50 · Stone Age Barbecue", ko: "50화 · 석기시대 바비큐" },
+  { yt: "3zzY-UfXNwQ", t: "Ep. 52 · Save the Princess", ko: "52화 · 공주를 구해라" },
+  { yt: "ZzG4w6DUSa0", t: "Episodes 46-52 · 30 min", ko: "46~52화 몰아보기" },
+];
+
+const MSRACHEL = [
+  { yt: "1IEGrjMC88M", t: "Learn to Talk · Outdoor Playground", ko: "야외 놀이터에서 배워요" },
+  { yt: "noJrVwp6akE", t: "Preschool Circle Time · Dinosaur Class", ko: "공룡 수업 · 서클 타임" },
+  { yt: "05Vj6rGCauQ", t: "Animal Sounds & First Words", ko: "동물 소리와 첫 단어" },
+  { yt: "7siu3eOW1VQ", t: "Happy Birthday Song Circle Time", ko: "생일 축하 노래" },
+  { yt: "8WLKPoOaNiM", t: "Help Take Care of Dolls", ko: "인형 돌보기" },
+  { yt: "dnHWQwh1Iso", t: "Talking Time with Ms Rachel", ko: "말하기 시간" },
+  { yt: "OyUoskE7Ogk", t: "Bedtime Routine", ko: "잠자리 준비" },
+  { yt: "559QxICEleA", t: "Animal Sounds · Farm Animals", ko: "농장 동물 소리" },
+  { yt: "-1DYsiKC7b4", t: "First Sentences for Toddlers", ko: "첫 문장 말하기" },
+  { yt: "hOHrqPI9bVk", t: "Numbers, Colors, Counting & Shapes", ko: "숫자·색깔·모양" },
+  { yt: "HsT3iI6dT5U", t: "Songs for Littles Christmas Movie", ko: "크리스마스 특집" },
+  { yt: "omcNGrnt7Sg", t: "Learn to Talk · Christmas", ko: "크리스마스 첫 단어" },
+  { yt: "hTqtGJwsJVE", t: "Baby Learning · First Words & Songs", ko: "첫 단어와 동요" },
+  { yt: "47MNn4bsmSw", t: "Learn Animals with Ms Rachel", ko: "동물 배우기" },
+  { yt: "ozsgl_sLnHQ", t: "Emotions & Feelings", ko: "감정 배우기" },
+  { yt: "bOiYN7iU-W8", t: "Wheels On The Bus", ko: "윌스 온 더 버스" },
+  { yt: "yBj9Qlpwjcs", t: "Words & Colors", ko: "단어와 색깔" },
+  { yt: "kBuKdHQYPps", t: "Halloween Learning", ko: "할로윈" },
+  { yt: "zmEv7vTOQGE", t: "Baby Songs · Speech · Sign Language", ko: "아기 노래·수어" },
+  { yt: "INYqyOPAP9Y", t: "2 Year Old Milestones", ko: "두 살 발달 놀이" },
+  { yt: "E2_kRmS6y8A", t: "Learn Farm Animals", ko: "농장 동물" },
+  { yt: "AyZNnxLGGlw", t: "Happy Song", ko: "해피 송" },
+  { yt: "zwL2o4jZxbc", t: "Baby's First Words", ko: "아기의 첫 단어" },
+  { yt: "axhYc_4jL3Y", t: "Bingo + Nursery Rhymes", ko: "빙고와 동요" },
+  { yt: "xkYved-ucGg", t: "Speech Practice for Toddlers", ko: "말 연습" },
+  { yt: "gFuEoxh5hd4", t: "Blippi & Ms Rachel · Vehicles", ko: "탈것 배우기" },
+  { yt: "_Z0ZQT0FttM", t: "Learn Zoo Animals", ko: "동물원 동물" },
+  { yt: "w1lRsjY2EmI", t: "Christmas Songs · Jingle Bells", ko: "크리스마스 캐럴" },
+  { yt: "O5xC8T1XsE4", t: "Fire Truck Song · Wheels on the Bus", ko: "소방차 노래" },
+  { yt: "oEn7XBxOXSw", t: "Doctor Checkup", ko: "병원 진찰 놀이" },
+  { yt: "oVtzNpzuvoA", t: "Phonics Song · Learn to Read", ko: "파닉스 송" },
+  { yt: "gngPQ771Ahk", t: "Hop Little Bunnies", ko: "토끼처럼 폴짝" },
+  { yt: "VvoO9-L1KA4", t: "Colors, Numbers & Emotions", ko: "색깔·숫자·감정" },
+  { yt: "nnqsEUxgSBQ", t: "Elmo · Get Ready For School", ko: "학교 갈 준비" },
+  { yt: "b051ktudQDQ", t: "ABC Song · The Alphabet", ko: "ABC 송" },
+  { yt: "h67AgK4EHq4", t: "Nursery Rhymes & Kids Songs", ko: "동요와 발달 놀이" },
+  { yt: "GLigE_f4dl0", t: "I Love A Rainbow · Elmo & Abby", ko: "무지개 노래" },
+  { yt: "K_Aq4H03Nm4", t: "Shapes, Letters & Numbers", ko: "모양·글자·숫자" },
+  { yt: "drkVagtmIJA", t: "Hide and Seek with Elmo", ko: "엘모와 숨바꼭질" },
+  { yt: "qXKsou9UmfY", t: "Potty Training", ko: "배변 연습" },
+];
+</script>
+<script>
 (function () {
   'use strict';
 
-  var LS = 'sss.songbook.v3';
+  var LS = 'sss.songbook.v4';
+  var LS_PREV = 'sss.songbook.v3';
   function $(s) { return document.querySelector(s); }
   function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
 
   /* ============================ 탭 정의 ============================ */
   var TABS = [
-    { k: 'sss',    emoji: '🎵', label: '슈퍼심플송' },
-    { k: 'ai',     emoji: '✨', label: 'AI 동요' },
-    { k: 'bluey',  emoji: '🐶', label: '블루이' },
-    { k: 'pigeon', emoji: '🐦', label: '피존' }
+    { k: 'sss',     emoji: '🎵', label: '슈퍼심플송' },
+    { k: 'ai',      emoji: '✨', label: 'AI 동요' },
+    { k: 'bluey',   emoji: '🐶', label: '블루이' },
+    { k: 'pigeon',  emoji: '🐦', label: '피존' },
+    { k: 'number',  emoji: '🔢', label: '넘버블록스' },
+    { k: 'alpha',   emoji: '🔤', label: '알파블록스' },
+    { k: 'tish',    emoji: '🧸', label: '티시태시' },
+    { k: 'rachel',  emoji: '👩‍🏫', label: '미스레이첼' }
   ];
 
   /* ============================ 데이터 ============================ */
-  var ITEMS = { sss: [], ai: [], bluey: [], pigeon: [] };
+  var ITEMS = { sss: [], ai: [], bluey: [], pigeon: [], number: [], alpha: [], tish: [], rachel: [] };
+
+  /* maxresdefault 가 없는 영상은 처음부터 hqdefault 를 씁니다 (404 이미지 요청 방지) */
+  var NO_MAXRES = { 'b051ktudQDQ': 1, '7AIdINjs9yg': 1, 'AC2Ws4U4Vns': 1, 'Qw89yOQfs_o': 1, 'gHxCIDyXLx8': 1 };
+  function ytPic(id) {
+    return 'https://i.ytimg.com/vi/' + id + '/' + (NO_MAXRES[id] ? 'hqdefault' : 'maxresdefault') + '.jpg';
+  }
 
   SONGS.forEach(function (s) {
     ITEMS.sss.push({
@@ -3369,13 +3765,28 @@ const PIGEON = [
   });
   BLUEY.forEach(function (s) {
     s.kind = 'yt'; s.tab = 'bluey'; s.read = true; s.id = 'bluey:' + s.id; s.emoji = '🐶';
-    s.pic = 'https://i.ytimg.com/vi/' + s.yt + '/maxresdefault.jpg';
+    s.pic = ytPic(s.yt);
     ITEMS.bluey.push(s);
   });
   PIGEON.forEach(function (s) {
     s.kind = 'yt'; s.tab = 'pigeon'; s.read = true; s.id = 'pigeon:' + s.id; s.emoji = '🐦';
-    if (!s.list) s.pic = 'https://i.ytimg.com/vi/' + s.yt + '/maxresdefault.jpg';
+    if (!s.list) s.pic = ytPic(s.yt);
     ITEMS.pigeon.push(s);
+  });
+
+  /* v4 : 넘버블록스 · 알파블록스 · 티시태시 · 미스레이첼 (영상 보며 듣기 · 귀로 먼저) */
+  [
+    { arr: NUMBERBLOCKS, k: 'number', key: 'nb',    emoji: '🔢' },
+    { arr: ALPHABLOCKS,  k: 'alpha',  key: 'ab',    emoji: '🔤' },
+    { arr: TISHTASH,     k: 'tish',   key: 'tt',    emoji: '🧸' },
+    { arr: MSRACHEL,     k: 'rachel', key: 'msr',   emoji: '👩‍🏫' }
+  ].forEach(function (g) {
+    g.arr.forEach(function (s, i) {
+      s.kind = 'yt'; s.tab = g.k; s.show = true;
+      s.id = g.key + ':' + i + ':' + s.yt; s.emoji = g.emoji;
+      s.pic = ytPic(s.yt);
+      ITEMS[g.k].push(s);
+    });
   });
 
   function byId(id) {
@@ -3393,8 +3804,9 @@ const PIGEON = [
   function artHTML(it) {
     if (it.art) return it.art;
     if (it.pic) {
-      var fb = 'https://i.ytimg.com/vi/' + it.yt + '/mqdefault.jpg';
-      return '<img class="art-img" src="' + it.pic + '" data-fb="' + fb + '" alt="" loading="lazy" referrerpolicy="no-referrer">';
+      var fb = 'https://i.ytimg.com/vi/' + it.yt + '/hqdefault.jpg';
+      var fb2 = 'https://i.ytimg.com/vi/' + it.yt + '/mqdefault.jpg';
+      return '<img class="art-img" src="' + it.pic + '" data-fb="' + fb + '" data-fb2="' + fb2 + '" alt="" loading="lazy" referrerpolicy="no-referrer">';
     }
     return '';
   }
@@ -3405,25 +3817,27 @@ const PIGEON = [
     var imgs = root.querySelectorAll('img.art-img[data-fb]');
     for (var i = 0; i < imgs.length; i++) {
       (function (img) {
-        function fb() {
-          if (img.dataset.fbDone) return;
-          img.dataset.fbDone = '1';
-          img.src = img.dataset.fb;
+        /* maxres → hqdefault → mqdefault 순서로 한 단계씩 내려갑니다 */
+        function step() {
+          var n = parseInt(img.dataset.fbStep || '0', 10);
+          if (n === 0) { img.dataset.fbStep = '1'; img.src = img.dataset.fb; return true; }
+          if (n === 1 && img.dataset.fb2) { img.dataset.fbStep = '2'; img.src = img.dataset.fb2; return true; }
+          return false;
         }
         function small() {
           /* 유튜브가 404 대신 120x90 '이미지 없음' 그림을 주는 경우 */
-          if (!img.dataset.fbDone && img.naturalWidth > 0 && img.naturalWidth < 200) fb();
+          if ((img.dataset.fbStep || '0') === '0' && img.naturalWidth > 0 && img.naturalWidth < 200) step();
         }
         img.addEventListener('load', small);
-        img.addEventListener('error', fb, { once: true });
-        if (img.complete) { if (img.naturalWidth === 0) fb(); else small(); }
+        img.addEventListener('error', function () { step(); });
+        if (img.complete) { if (img.naturalWidth === 0) step(); else small(); }
       })(imgs[i]);
     }
   }
 
 
   /* ============================ 상태 ============================ */
-  var S = { favs: [], todayDate: '', todayIds: [], repeat: true, shuffle: false, tab: 'sss', last: null };
+  var S = { favs: [], todayDate: '', todayIds: [], repeat: true, shuffle: false, tab: 'sss', last: null, kid: '' };
   function todayKey() {
     var d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -3441,12 +3855,29 @@ const PIGEON = [
           if (typeof o.shuffle === 'boolean') S.shuffle = o.shuffle;
           if (typeof o.tab === 'string') S.tab = o.tab;
           if (typeof o.last === 'string') S.last = o.last;
+          if (typeof o.kid === 'string') S.kid = o.kid;
         }
       } else {
-        var old = localStorage.getItem('sss.songbook.v2');
-        if (old) {
-          var p = JSON.parse(old);
-          if (p && Array.isArray(p.favs)) S.favs = p.favs.map(function (i) { return 'sss:' + i; });
+        /* v3에서 쓰던 이름·즐겨찾기는 그대로 물려받습니다 */
+        var prev = localStorage.getItem(LS_PREV);
+        if (prev) {
+          var q = JSON.parse(prev);
+          if (q && typeof q === 'object') {
+            if (Array.isArray(q.favs)) S.favs = q.favs;
+            if (Array.isArray(q.todayIds)) S.todayIds = q.todayIds;
+            if (typeof q.todayDate === 'string') S.todayDate = q.todayDate;
+            if (typeof q.repeat === 'boolean') S.repeat = q.repeat;
+            if (typeof q.shuffle === 'boolean') S.shuffle = q.shuffle;
+            if (typeof q.tab === 'string') S.tab = q.tab;
+            if (typeof q.last === 'string') S.last = q.last;
+            if (typeof q.kid === 'string') S.kid = q.kid;
+          }
+        } else {
+          var old = localStorage.getItem('sss.songbook.v2');
+          if (old) {
+            var p = JSON.parse(old);
+            if (p && Array.isArray(p.favs)) S.favs = p.favs.map(function (i) { return 'sss:' + i; });
+          }
         }
       }
     } catch (e) {}
@@ -3490,6 +3921,35 @@ const PIGEON = [
   }
   function isFav(id) { return S.favs.indexOf(id) >= 0; }
 
+  /* ============================ 아이 이름 · 제목 ============================ */
+  /* 마지막 글자에 받침이 없으면 「OO의 노래책」, 있으면 「OO 노래책」 */
+  function noJong(ch) {
+    var c = String(ch || '').charCodeAt(0);
+    if (!c || c < 0xAC00 || c > 0xD7A3) return true;
+    return ((c - 0xAC00) % 28) === 0;
+  }
+  function kidName() { return (S.kid || '').trim(); }
+  function bookTitle() {
+    var n = kidName();
+    if (!n) return '우리 아이 노래책';
+    return n + (noJong(n.charAt(n.length - 1)) ? '의 노래책' : ' 노래책');
+  }
+  function syncTitle() {
+    var t = bookTitle();
+    var el = $('#bookName');
+    if (el) {
+      el.textContent = t;
+      var h1 = $('#bookH1');
+      if (h1) {
+        h1.classList.toggle('long', t.length > 7);
+        h1.classList.toggle('xlong', t.length > 9);
+      }
+    }
+    document.title = t + ' · 슈퍼심플송 + AI 동요 + 블루이 + 피존 + 넘버블록스 + 알파블록스 + 티시태시 + 미스레이첼';
+    var prev = $('#namePrev');
+    if (prev) prev.innerHTML = '지금 제목 · <b>' + esc(t) + '</b>';
+  }
+
   /* ============================ 목록 ============================ */
   var grid = $('#grid'), chipsEl = $('#chips'), tabsEl = $('#tabs');
 
@@ -3504,10 +3964,14 @@ const PIGEON = [
   function renderTabs() {
     tabsEl.innerHTML = TABS.map(function (t) {
       return '<button class="tab' + (S.tab === t.k ? ' on' : '') + '" data-tab="' + t.k + '">' +
-        t.emoji + ' ' + t.label + '</button>';
+        '<span class="emoji">' + t.emoji + '</span>' + t.label + '</button>';
     }).join('');
     var l = $('#playAllLabel');
     if (l) l.textContent = (S.tab === 'sss' ? '36곡' : ITEMS[S.tab].length + '개') + ' 이어 듣기';
+    var onTab = tabsEl.querySelector('.tab.on');
+    if (onTab && onTab.scrollIntoView) {
+      try { onTab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+    }
   }
 
   function renderChips() {
@@ -3578,6 +4042,12 @@ const PIGEON = [
     } else if (S.tab === 'ai') {
       n.innerHTML = '<b>AI로 만든 창작 동요예요.</b> 광고가 없고 소리 파일이 이 페이지 안에 들어 있어<br>' +
         '인터넷이 없어도 바로 재생됩니다. 언제든 마음껏 들려주세요.';
+    } else if (S.tab === 'number' || S.tab === 'alpha') {
+      n.innerHTML = '<b>공식 채널의 숫자·글자 애니메이션이에요.</b> 한 편 안에 3~5분짜리 에피소드가 3편씩 들어 있어요.<br>' +
+        '처음엔 귀로만 듣고, 아이가 그림을 궁금해하면 <b>📺 영상 보며 듣기</b>를 눌러 주세요.<br>와이파이가 연결되어 있어야 재생됩니다.';
+    } else if (S.tab === 'tish' || S.tab === 'rachel') {
+      n.innerHTML = '<b>공식 영어 채널의 학습 영상이에요.</b> 티시태시는 5분 내외 본편, 미스레이첼은 30분~1시간짜리 긴 영상도 있어요.<br>' +
+        '아이가 그림을 보고 싶어 하면 <b>📺 영상 보며 듣기</b>를 눌러 주세요.<br>광고가 나오면 Brave 브라우저로 열면 걸러집니다.';
     } else {
       n.innerHTML = '<b>그림책 QR코드에서 읽어 낸 목록이에요.</b> 유튜브 리딩 영상이라 와이파이가 필요해요.<br>' +
         '아이가 그림을 보고 싶어 하면 <b>📺 그림 보며 듣기</b>를 눌러 주세요.<br>광고가 나오면 Brave 브라우저로 열면 걸러집니다.';
@@ -3615,6 +4085,11 @@ const PIGEON = [
       $('#gWhen').textContent = '책 읽어 주는 시간, 자기 전';
       $('#gMove').textContent = '먼저 책장을 한 장씩 같이 넘겨 보고, 그다음 영상을 틀어 주세요.';
       $('#gSay').textContent = s.t;
+    } else if (s.show) {
+      $('#guideWhen').textContent = '영상 한 편 볼 때';
+      $('#gWhen').textContent = '한 편씩 천천히, 하루 1~2편';
+      $('#gMove').textContent = '처음엔 귀로만 듣고, 아이가 그림을 궁금해하면 📺 영상 보며 듣기를 눌러 주세요.';
+      $('#gSay').textContent = s.t;
     } else {
       $('#guideWhen').textContent = s.when || '';
       $('#gWhen').textContent = s.when || '—';
@@ -3632,6 +4107,15 @@ const PIGEON = [
         '위의 「📺 그림 보며 듣기」를 누르면 화면이 크게 나오고,\n' +
         '한 번 더 누르면 다시 귀로만 들려요.'
       ));
+    } else if (s.show) {
+      L.innerHTML = '<span class="lab">VIDEO · 영상으로 보는 영어</span>';
+      L.appendChild(document.createTextNode(
+        s.t + '\n' + s.ko + '\n\n' +
+        (s.note ? '⚠ ' + s.note + '\n\n' : '') +
+        '영상을 보며 듣는 영어 애니메이션이에요.\n' +
+        '위의 「📺 영상 보며 듣기」를 누르면 화면이 크게 나오고,\n' +
+        '한 번 더 누르면 다시 귀로만 들려요.'
+      ));
     } else if (s.kind === 'audio') {
       L.innerHTML = '<span class="lab">LYRICS · 가사</span>';
       L.appendChild(document.createTextNode(s.lyrics));
@@ -3640,8 +4124,11 @@ const PIGEON = [
       L.appendChild(document.createTextNode(s.lyrics || ''));
     }
 
-    $('#btnBigVideo').classList.toggle('hidden', !s.read);
+    $('#btnBigVideo').classList.toggle('hidden', !(s.read || s.show));
     $('#btnBigVideo').classList.toggle('on', document.body.classList.contains('peeking'));
+    $('#btnBigVideo').textContent = document.body.classList.contains('peeking')
+      ? (s.show ? '✕ 닫고 귀로만 듣기' : '✕ 그림 닫고 귀로만 듣기')
+      : (s.show ? '📺 영상 보며 듣기' : '📺 그림 보며 듣기');
 
     var links = [];
     if (s.kind === 'yt') {
@@ -4024,13 +4511,18 @@ const PIGEON = [
     $('#toolVideo').classList.toggle('on', on);
     $('#toolVideo').textContent = on ? '✕ 영상' : '📺 영상';
     var bv = $('#btnBigVideo');
-    if (bv) { bv.classList.toggle('on', on); bv.textContent = on ? '✕ 그림 닫고 귀로만 듣기' : '📺 그림 보며 듣기'; }
-    if (on && !silent) toast('그림은 잠깐만 보고, 끄면 다시 귀로 들어요');
+    var isShow = !!(cur && cur.show);
+    if (bv) {
+      bv.classList.toggle('on', on);
+      bv.textContent = on ? (isShow ? '✕ 닫고 귀로만 듣기' : '✕ 그림 닫고 귀로만 듣기')
+                          : (isShow ? '📺 영상 보며 듣기' : '📺 그림 보며 듣기');
+    }
+    if (on && !silent) toast(isShow ? '영상은 잠깐만 보고, 끄면 다시 귀로 들어요' : '그림은 잠깐만 보고, 끄면 다시 귀로 들어요');
   }
 
   /* ============================ 화면 잠금 ============================ */
   function lockScreen() {
-    $('#lockSong').textContent = cur ? cur.t : '우리 아이 노래책';
+    $('#lockSong').textContent = cur ? cur.t : bookTitle();
     $('#lockKo').textContent = cur ? cur.ko : '노래를 골라 주세요';
     document.body.classList.add('locked');
     closeSheet();
@@ -4047,7 +4539,11 @@ const PIGEON = [
     lpStart = Date.now();
     lockBtn.classList.add('pressing');
     clearTimeout(lpTimer);
-    lpTimer = setTimeout(function () { lpTimer = null; unlockScreen(); }, 2000);
+    lpTimer = setTimeout(function () {
+      lpTimer = null;
+      lockBtn.classList.remove('pressing');
+      openPuzzle('unlock');   /* 2초 꾹 → 어른 확인 문제 */
+    }, 2000);
   });
   function cancelLP() {
     if (lpTimer) {
@@ -4062,8 +4558,94 @@ const PIGEON = [
   lockBtn.addEventListener('pointerleave', cancelLP);
   lockBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
+  /* ============================ 어른 확인 (더하기 문제) ============================ */
+  var pz = { a: 0, b: 0, ans: 0, tries: 0, next: null };
+
+  function newProblem() {
+    pz.a = 11 + Math.floor(Math.random() * 39);   /* 11~49 */
+    pz.b = 11 + Math.floor(Math.random() * 39);
+    pz.ans = pz.a + pz.b;
+    $('#pzQ').textContent = pz.a + ' + ' + pz.b + ' = ?';
+  }
+
+  function openPuzzle(what) {
+    pz.next = what;
+    pz.tries = 0;
+    newProblem();
+    $('#pzSub').textContent = what === 'unlock'
+      ? '잠금을 풀려면 더하기 문제를 풀어 주세요.'
+      : '부모 설정을 열려면 더하기 문제를 풀어 주세요.';
+    $('#pzIco').textContent = what === 'unlock' ? '🔓' : '🔐';
+    $('#pzMsg').className = 'pz-msg';
+    $('#pzMsg').textContent = '';
+    var inp = $('#pzInput');
+    inp.value = '';
+    $('#puzzle').classList.add('open');
+    $('#puzzleBack').classList.add('open');
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 280);
+  }
+
+  function closePuzzle() {
+    $('#puzzle').classList.remove('open');
+    $('#puzzleBack').classList.remove('open');
+    pz.next = null;
+  }
+
+  function puzzleSubmit() {
+    if (!pz.next) return;
+    var inp = $('#pzInput');
+    var msg = $('#pzMsg');
+    var raw = (inp.value || '').replace(/[^0-9]/g, '');
+
+    if (!raw) {
+      msg.className = 'pz-msg bad';
+      msg.textContent = '정답을 적어 주세요.';
+      inp.focus();
+      return;
+    }
+    if (parseInt(raw, 10) === pz.ans) {
+      var what = pz.next;
+      msg.className = 'pz-msg good';
+      msg.textContent = '맞았어요!';
+      setTimeout(function () {
+        closePuzzle();
+        if (what === 'unlock') { unlockScreen(); toast('잠금을 풀었어요'); }
+        else if (what === 'settings') openSheet();
+      }, 340);
+      return;
+    }
+
+    pz.tries++;
+    var box = $('#puzzle');
+    box.classList.remove('shake');
+    void box.offsetWidth;
+    box.classList.add('shake');
+    inp.value = '';
+    msg.className = 'pz-msg bad';
+    if (pz.tries >= 2) {
+      newProblem();
+      msg.textContent = '새 문제로 바꿨어요. 천천히 다시 풀어 볼까요?';
+    } else {
+      msg.textContent = '앗, 조금 달라요. 한 번 더 계산해 볼까요?';
+    }
+    inp.focus();
+  }
+
+  /* 시트는 어른 확인을 통과해야 열립니다 */
+  function askSettings() {
+    if ($('#puzzle').classList.contains('open')) return;
+    if (document.body.classList.contains('locked')) return;
+    openPuzzle('settings');
+  }
+
   /* ============================ 시트 ============================ */
-  function openSheet() { $('#sheet').classList.add('open'); $('#sheetBack').classList.add('open'); }
+  function openSheet() {
+    var ki = $('#kidInput');
+    if (ki) ki.value = S.kid || '';
+    syncTitle();
+    $('#sheet').classList.add('open');
+    $('#sheetBack').classList.add('open');
+  }
   function closeSheet() { $('#sheet').classList.remove('open'); $('#sheetBack').classList.remove('open'); }
 
   /* ============================ 이벤트 ============================ */
@@ -4160,13 +4742,46 @@ const PIGEON = [
   }
 
   $('#toolShuffle').addEventListener('click', function () { toggleShuffle(false); });
-  $('#toolTimer').addEventListener('click', openSheet);
+  $('#toolTimer').addEventListener('click', askSettings);
   $('#toolVideo').addEventListener('click', function () { setPeek(!document.body.classList.contains('peeking')); });
   $('#toolLock').addEventListener('click', lockScreen);
   $('#peekClose').addEventListener('click', function () { setPeek(false); });
   $('#peekBackdrop').addEventListener('click', function () { setPeek(false); });
 
-  $('#btnSettingsLib').addEventListener('click', openSheet);
+  $('#btnSettingsLib').addEventListener('click', askSettings);
+  $('#btnLockLib').addEventListener('click', lockScreen);
+
+  /* 어른 확인 문제 */
+  $('#pzOk').addEventListener('click', puzzleSubmit);
+  $('#pzInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); puzzleSubmit(); }
+  });
+  $('#pzCancel').addEventListener('click', closePuzzle);
+  $('#puzzleBack').addEventListener('click', closePuzzle);
+
+  /* 아이 이름 */
+  var kidInput = $('#kidInput');
+  function applyKid(v) {
+    S.kid = String(v || '').replace(/[\r\n\t]/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, 12);
+    saveState();
+    syncTitle();
+  }
+  function commitKid() {
+    applyKid(kidInput.value);
+    kidInput.value = S.kid;
+    closeSheet();
+    var h1 = $('#bookH1');
+    if (h1) {
+      h1.classList.remove('pop');
+      void h1.offsetWidth;
+      h1.classList.add('pop');
+    }
+  }
+  kidInput.addEventListener('input', function () { applyKid(kidInput.value); });
+  kidInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); commitKid(); }
+  });
+  $('#kidSave').addEventListener('click', commitKid);
   $('#sheetBack').addEventListener('click', closeSheet);
   $('#swVideo').addEventListener('click', function () { setPeek(!document.body.classList.contains('peeking')); });
   $('#swRepeat').addEventListener('click', function () {
@@ -4191,7 +4806,8 @@ const PIGEON = [
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if (document.body.classList.contains('peeking')) setPeek(false);
+      if ($('#puzzle').classList.contains('open')) closePuzzle();
+      else if (document.body.classList.contains('peeking')) setPeek(false);
       else if ($('#sheet').classList.contains('open')) closeSheet();
       return;
     }
@@ -4212,6 +4828,7 @@ const PIGEON = [
   });
 
   renderLibrary();
+  syncTitle();
   syncRepeatUI();
   updateTimerUI();
   updateMini();
